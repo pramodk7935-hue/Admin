@@ -52,7 +52,7 @@
     50% { opacity: 0.4; transform: scale(0.75); }
   }
 
-  /* Toast Banner */
+  /* Toast Notification */
   #toast {
     position: fixed;
     top: 14px;
@@ -85,10 +85,10 @@
     border-color: #f87171;
   }
 
-  /* Mobile-First Frame */
+  /* Mobile-First Container (max-width 480px) */
   .mobile-panel-shell {
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     margin: 0 auto;
     min-height: 100dvh;
     background: var(--bg-panel);
@@ -99,7 +99,7 @@
     overflow: hidden;
   }
 
-  @media (min-width: 480px) {
+  @media (min-width: 500px) {
     .mobile-panel-shell {
       margin: 14px auto;
       min-height: calc(100dvh - 28px);
@@ -108,7 +108,7 @@
     }
   }
 
-  /* Deep Violet/Purple Header */
+  /* Purple/Violet Top Header */
   .panel-header {
     background: linear-gradient(115deg, var(--purple-dark) 0%, var(--purple-main) 52%, var(--purple-light) 100%);
     color: #ffffff;
@@ -254,7 +254,7 @@
     display: flex;
   }
 
-  /* Welcome Admin Banner */
+  /* Admin Welcome Banner */
   .welcome-banner {
     background: #eef2ff;
     border: 1px solid #e0e7ff;
@@ -324,7 +324,7 @@
     animation: livePulse 1.4s infinite;
   }
 
-  /* 2x2 KPI Grid */
+  /* 2x2 KPI Cards */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -448,7 +448,7 @@
   .qb-amber { background: #f59e0b; }
   .qb-purple { background: #7c3aed; }
 
-  /* Activity Rows */
+  /* Activity List */
   .activity-item {
     display: flex;
     align-items: center;
@@ -593,7 +593,7 @@
   .btn-block-user { background: #be123c; }
   .btn-unblock-user { background: #0d9488; }
 
-  /* Rich User Cards & Password Controls */
+  /* User Meta & Password Bar */
   .user-meta-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -659,7 +659,7 @@
     font-weight: 700;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    transition: background 0.14s ease, transform 0.14s ease;
   }
 
   .pass-mini-btn:active {
@@ -723,7 +723,7 @@
     word-break: break-word;
   }
 
-  /* Form Controls */
+  /* Forms & Inputs */
   .form-field {
     margin-bottom: 10px;
   }
@@ -803,7 +803,7 @@
     font-weight: 500;
   }
 
-  /* Inline & Modal Editors for Plans and Gift Codes */
+  /* Plan & Gift Inline + Modal Editors */
   .item-meta-line {
     display: flex;
     align-items: center;
@@ -936,6 +936,7 @@
     cursor: pointer;
   }
 
+  /* Modal Dialog */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -954,7 +955,7 @@
 
   .editor-modal-card {
     width: 100%;
-    max-width: 405px;
+    max-width: 410px;
     background: #ffffff;
     border-radius: 20px;
     border: 1px solid #e2e8f0;
@@ -1024,7 +1025,7 @@
     top: 0;
     left: 0;
     bottom: 0;
-    width: 278px;
+    width: 280px;
     max-width: 82vw;
     background: #ffffff;
     z-index: 70;
@@ -1147,7 +1148,7 @@
 
 <div id="toast">Synced</div>
 
-<!-- Drawer Scrim & Slide-Out Side Navigation -->
+<!-- Slide-Out Left Navigation Drawer -->
 <div class="drawer-scrim" id="drawer-scrim"></div>
 <aside class="side-drawer" id="side-drawer" aria-label="Admin Navigation Menu">
   <div class="drawer-top">
@@ -1199,7 +1200,7 @@
   </div>
 </aside>
 
-<!-- Main Mobile Frame (Zero Top Pill/Tab Bar) -->
+<!-- Mobile-First Admin Frame (No Top Pill/Tab Bar) -->
 <div class="mobile-panel-shell">
   <header class="panel-header">
     <div class="header-left">
@@ -1454,7 +1455,7 @@
   </main>
 </div>
 
-<!-- Modal Dialog for User Info, User Add/Edit, Plan Edit & Gift Edit -->
+<!-- Modal Dialog for User Details, User Add/Edit, Plan Edit & Gift Edit -->
 <div class="modal-backdrop" id="item-editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
   <div class="editor-modal-card">
     <div class="editor-modal-head">
@@ -1470,7 +1471,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, doc, setDoc, getDocs, updateDoc, collection, onSnapshot }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Firebase initialization
+// Firebase setup
 const firebaseConfig = {
   apiKey: "AIzaSyC_BIeqJm4xg5jdQ9RBTiaKzZdrU5fn0R4",
   authDomain: "anand-3fcc8.firebaseapp.com",
@@ -1484,7 +1485,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Firestore collections & localStorage keys
+// Storage & Firestore identifiers
 const PLAN_DB = 'plans';
 const PAYMENT_DB = 'payments';
 const SUPPORT_DB = 'support_tickets';
@@ -1495,6 +1496,7 @@ const LOCAL_CONFIG_KEY = 'dmplay_central_config_v1';
 const LOCAL_LOGS_KEY = 'dmplay_admin_logs_v1';
 const LOCAL_SUPPORT_KEY = 'dmplay_support_tickets_v1';
 
+// Default central configuration
 let appConfig = {
   appName: 'DM PLAY',
   appVersion: '7.0.0',
@@ -1526,19 +1528,26 @@ let editingGiftIndex = null;
 let userFilterMode = 'all';
 const revealedPasswords = new Set();
 
-// Real-time BroadcastChannel & Storage cross-tab sync
+// BroadcastChannel & cross-tab storage synchronization
 const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('dmplay_sync_v1') : null;
 if (syncChannel) {
   syncChannel.onmessage = (ev) => {
     const d = ev.data || {};
-    if (d.type === 'payment_submitted' || d.type === 'ticket_submitted' || d.type === 'user_registered' || d.type === 'user_updated' || d.type === 'plan_updated') {
+    if (
+      d.type === 'payment_submitted' ||
+      d.type === 'ticket_submitted' ||
+      d.type === 'user_registered' ||
+      d.type === 'user_updated' ||
+      d.type === 'plan_updated' ||
+      d.type === 'ticket_updated'
+    ) {
       refreshAll();
     }
   };
 }
 window.addEventListener('storage', () => refreshAll());
 
-// Toast banner helper
+// Toast helper
 function showToast(msg, isErr = false) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -1548,7 +1557,7 @@ function showToast(msg, isErr = false) {
   t._tm = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-// Safe HTML escaping
+// HTML attribute/text escaping helper
 function escapeAttr(val) {
   return String(val ?? '')
     .replace(/&/g, '&amp;')
@@ -1557,7 +1566,7 @@ function escapeAttr(val) {
     .replace(/>/g, '&gt;');
 }
 
-// Clipboard helper compatible with iframes & mobile webviews
+// Safe clipboard copy helper
 function copyTextWithToast(text, label = 'Copied') {
   const val = String(text ?? '');
   if (!val) {
@@ -1580,17 +1589,21 @@ function copyTextWithToast(text, label = 'Copied') {
   }
 }
 
-// Live clock
+// Live clock update
 function updateClock() {
   const el = document.getElementById('live-clock');
   if (el) {
-    el.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    el.textContent = new Date().toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
   }
 }
 updateClock();
 setInterval(updateClock, 1000);
 
-// Slide-out side navigation drawer controls
+// Slide-out navigation drawer controls
 const sideDrawer = document.getElementById('side-drawer');
 const drawerScrim = document.getElementById('drawer-scrim');
 
@@ -1627,7 +1640,7 @@ document.querySelectorAll('[data-jump]').forEach(el => {
   el.addEventListener('click', () => switchTab(el.dataset.jump, false));
 });
 
-// Local storage & user/plan helpers
+// Local storage helpers for payments, user plans, users & tickets
 function getLocalPayments() {
   try { return JSON.parse(localStorage.getItem(LOCAL_PAYMENTS_KEY) || '[]'); } catch { return []; }
 }
@@ -1706,8 +1719,7 @@ function computeRemainingDays(expiryIso) {
   if (!expiryIso) return null;
   const expMs = new Date(expiryIso).getTime();
   if (Number.isNaN(expMs)) return null;
-  const diffDays = Math.ceil((expMs - Date.now()) / 86400000);
-  return diffDays;
+  return Math.ceil((expMs - Date.now()) / 86400000);
 }
 
 function getUserPlanSummary(mobile) {
@@ -1733,7 +1745,7 @@ function saveLocalTickets(arr) {
   localStorage.setItem(LOCAL_SUPPORT_KEY, JSON.stringify(arr));
 }
 
-// Activity logs
+// Activity logs management
 function addLog(action, color = '#16a34a') {
   try {
     const logs = JSON.parse(localStorage.getItem(LOCAL_LOGS_KEY) || '[]');
@@ -1792,7 +1804,7 @@ function renderLogs() {
   `).join('');
 }
 
-// App config & central settings
+// App config & settings sync
 function applyConfigUI() {
   document.getElementById('hdr-app-name').textContent = appConfig.appName;
   document.getElementById('drawer-app-name').textContent = appConfig.appName;
@@ -1838,7 +1850,7 @@ document.getElementById('save-s-btn').addEventListener('click', async () => {
   showToast('Settings saved & synced ✅');
 });
 
-// Payments rendering & approval/rejection
+// Payments rendering & Approve/Reject handling
 function renderPayments() {
   const pendingCount = allPayments.filter(x => x.status === 'pending').length;
   const approvedCount = allPayments.filter(x => x.status === 'approved').length;
@@ -1881,12 +1893,13 @@ function renderPayments() {
       const mob = b.dataset.mob;
       const pd = allPayments.find(x => String(x.id) === String(id));
       if (!pd) return;
-      const expIso = new Date(Date.now() + (pd.planDays || 30) * 86400000).toISOString();
+      const days = Number(pd.planDays) || 30;
+      const expIso = new Date(Date.now() + days * 86400000).toISOString();
       const planPayload = {
         active: true,
         planName: pd.planName,
         planPrice: pd.planPrice,
-        planDays: pd.planDays,
+        planDays: days,
         planExpiry: expIso,
         utr: pd.utr,
         pendingStatus: 'approved'
@@ -1921,7 +1934,7 @@ function renderPayments() {
   });
 }
 
-// Modal controls for User Info, User Add/Edit, Plan Edit & Gift Edit
+// Modal controls
 function closeItemModal() {
   document.getElementById('item-editor-modal').classList.remove('open');
   document.getElementById('editor-modal-body').innerHTML = '';
@@ -1932,47 +1945,39 @@ document.getElementById('item-editor-modal').addEventListener('click', (e) => {
   if (e.target.id === 'item-editor-modal') closeItemModal();
 });
 
-// Full User Details Modal
+// Full User Details View Modal
 function openUserDetailModal(mobile) {
   const u = allUsers.find(x => String(x.mobile) === String(mobile));
   if (!u) return;
   const plan = getUserPlanSummary(u.mobile);
   const blocked = isUserBlocked(u);
-  const standardKeys = new Set(['name', 'mobile', 'uid', 'password', 'status', 'createdAt', 'updatedAt', 'notes', 'planName', 'planExpiry']);
-  const extraEntries = Object.entries(u).filter(([k, v]) =>
-    !standardKeys.has(k) && v !== undefined && v !== null && v !== '' && typeof v !== 'object'
-  );
-
   const remText = plan.remainingDays !== null
     ? `${plan.remainingDays > 0 ? plan.remainingDays + ' days left' : 'Expired'}`
     : 'N/A';
 
   const modal = document.getElementById('item-editor-modal');
-  document.getElementById('editor-modal-title').textContent = `👤 User Details • ${u.name || 'User'}`;
+  document.getElementById('editor-modal-title').textContent = `👤 User Info • ${u.name || 'User'}`;
   document.getElementById('editor-modal-body').innerHTML = `
     <div class="detail-kv-list">
-      <div class="detail-kv-row"><span>Full Name</span><b>${escapeAttr(u.name || 'User')}</b></div>
+      <div class="detail-kv-row"><span>Name</span><b>${escapeAttr(u.name || 'User')}</b></div>
+      <div class="detail-kv-row"><span>UID</span><b>${escapeAttr(u.uid || '—')}</b></div>
       <div class="detail-kv-row"><span>Mobile</span><b>+91 ${escapeAttr(u.mobile)}</b></div>
-      <div class="detail-kv-row"><span>User UID</span><b>${escapeAttr(u.uid || '—')}</b></div>
       <div class="detail-kv-row">
         <span>Password</span>
         <div class="flex items-center gap-1.5">
-          <b style="font-family:monospace" id="det-pass-text">${escapeAttr(u.password || '(empty)')}</b>
+          <b style="font-family:monospace">${escapeAttr(u.password || '(empty)')}</b>
           <button class="pass-mini-btn" id="det-copy-pass">📋 Copy</button>
         </div>
       </div>
-      <div class="detail-kv-row"><span>Account Status</span><b>${escapeAttr((u.status || 'active').toUpperCase())}</b></div>
-      <div class="detail-kv-row"><span>Registered On</span><b>${escapeAttr(formatDateTime(u.createdAt))}</b></div>
-      <div class="detail-kv-row"><span>Last Updated</span><b>${escapeAttr(formatDateTime(u.updatedAt))}</b></div>
-      <div class="detail-kv-row"><span>Plan Status</span><b>${plan.active ? 'Active ✅' : 'Inactive'}</b></div>
-      <div class="detail-kv-row"><span>Plan Name</span><b>${escapeAttr(plan.planName)}${plan.planPrice ? ` (₹${plan.planPrice})` : ''}</b></div>
-      ${plan.planExpiry ? `<div class="detail-kv-row"><span>Expiry / Days</span><b>${escapeAttr(formatDateTime(plan.planExpiry))} (${escapeAttr(remText)})</b></div>` : ''}
-      ${plan.utr ? `<div class="detail-kv-row"><span>Last UTR</span><b>${escapeAttr(plan.utr)}</b></div>` : ''}
-      ${(u.notes || plan.notes) ? `<div class="detail-kv-row"><span>Admin Notes</span><b>${escapeAttr(u.notes || plan.notes)}</b></div>` : ''}
-      ${extraEntries.map(([k, v]) => `<div class="detail-kv-row"><span>${escapeAttr(k)}</span><b>${escapeAttr(String(v))}</b></div>`).join('')}
+      <div class="detail-kv-row"><span>Status</span><b>${escapeAttr((u.status || 'active').toUpperCase())}</b></div>
+      <div class="detail-kv-row"><span>Created Date</span><b>${escapeAttr(formatDateTime(u.createdAt))}</b></div>
+      <div class="detail-kv-row"><span>Assigned Plan</span><b>${escapeAttr(plan.planName)}${plan.planPrice ? ` (₹${plan.planPrice})` : ''} (${plan.active ? 'Active' : 'Inactive'})</b></div>
+      ${plan.planExpiry ? `<div class="detail-kv-row"><span>Expiry</span><b>${escapeAttr(formatDateTime(plan.planExpiry))} (${escapeAttr(remText)})</b></div>` : ''}
+      ${plan.utr ? `<div class="detail-kv-row"><span>UTR</span><b>${escapeAttr(plan.utr)}</b></div>` : ''}
+      ${(u.notes || plan.notes) ? `<div class="detail-kv-row"><span>Notes</span><b>${escapeAttr(u.notes || plan.notes)}</b></div>` : ''}
     </div>
     <div class="btn-group-row mt-3">
-      <button class="act-btn btn-edit-user" id="det-edit-btn">✏️ Edit User</button>
+      <button class="act-btn btn-edit-user" id="det-edit-btn">✏️ Edit User & Plan</button>
       <button class="act-btn ${blocked ? 'btn-unblock-user' : 'btn-block-user'}" id="det-block-btn">
         ${blocked ? '🔓 Unblock' : '🚫 Block'}
       </button>
@@ -1993,12 +1998,15 @@ function openUserDetailModal(mobile) {
   };
 }
 
-// Add / Edit User Modal (supports editing Name, Mobile, UID, Password, Status, Plan Name, Days, Active state, Expiry & Notes)
+// Add / Edit User & Plan Assignment Modal
 function openUserFormModal(existingMobile = null) {
   const isEdit = Boolean(existingMobile);
   const u = isEdit ? (allUsers.find(x => String(x.mobile) === String(existingMobile)) || {}) : {};
-  const plan = isEdit ? getUserPlanSummary(existingMobile) : { active: false, planName: '', planDays: 30, planExpiry: '', notes: '' };
+  const plan = isEdit ? getUserPlanSummary(existingMobile) : { active: false, planName: '', planDays: 30, planExpiry: '', utr: '', notes: '' };
   const currentStatus = isEdit ? (u.status || 'active') : 'active';
+  const planOptionsHtml = (appConfig.plans || [])
+    .map(p => `<option value="${escapeAttr(p.name)}" data-days="${Number(p.days) || 30}">${escapeAttr(p.name)} (${Number(p.days) || 30}d • ₹${Number(p.price) || 0})</option>`)
+    .join('');
 
   const modal = document.getElementById('item-editor-modal');
   document.getElementById('editor-modal-title').textContent = isEdit ? `✏️ Edit User • ${u.name || existingMobile}` : '➕ Add New User';
@@ -2009,12 +2017,12 @@ function openUserFormModal(existingMobile = null) {
     </div>
     <div class="grid-two">
       <div class="form-field">
-        <label>Mobile (10 Digits) *</label>
+        <label>Mobile *</label>
         <input type="tel" class="input-box" id="uf-mobile" value="${escapeAttr(u.mobile || '')}" placeholder="9876543210" maxlength="15">
       </div>
       <div class="form-field">
-        <label>User UID</label>
-        <input type="text" class="input-box" id="uf-uid" value="${escapeAttr(u.uid || '')}" placeholder="Auto if blank">
+        <label>UID</label>
+        <input type="text" class="input-box" id="uf-uid" value="${escapeAttr(u.uid || '')}" placeholder="Auto if empty">
       </div>
     </div>
     <div class="grid-two">
@@ -2023,7 +2031,7 @@ function openUserFormModal(existingMobile = null) {
         <input type="text" class="input-box" id="uf-pass" value="${escapeAttr(u.password || '')}" placeholder="Enter password">
       </div>
       <div class="form-field">
-        <label>Account Status</label>
+        <label>Status</label>
         <select class="input-box" id="uf-status">
           <option value="active" ${currentStatus === 'active' ? 'selected' : ''}>active</option>
           <option value="blocked" ${currentStatus === 'blocked' ? 'selected' : ''}>blocked</option>
@@ -2031,9 +2039,16 @@ function openUserFormModal(existingMobile = null) {
         </select>
       </div>
     </div>
+    <div class="form-field">
+      <label>Quick Preset Plan (Optional)</label>
+      <select class="input-box" id="uf-plan-preset">
+        <option value="">-- Custom / Keep Current --</option>
+        ${planOptionsHtml}
+      </select>
+    </div>
     <div class="grid-two">
       <div class="form-field">
-        <label>Plan Name</label>
+        <label>Assigned Plan</label>
         <input type="text" class="input-box" id="uf-plan-name" value="${escapeAttr(plan.planName === 'Free / None' ? '' : plan.planName)}" placeholder="e.g. 1 Month Pro">
       </div>
       <div class="form-field">
@@ -2041,20 +2056,34 @@ function openUserFormModal(existingMobile = null) {
         <input type="number" class="input-box" id="uf-plan-days" value="${Number(plan.planDays) || 30}" min="1">
       </div>
     </div>
+    <div class="form-field">
+      <label>UTR Reference (Optional)</label>
+      <input type="text" class="input-box" id="uf-utr" value="${escapeAttr(plan.utr || '')}" placeholder="12-digit UTR if applicable">
+    </div>
     <div class="switch-line">
-      <span>Activate Plan Immediately</span>
+      <span>Plan Active</span>
       <input type="checkbox" id="uf-plan-active" class="w-4 h-4 accent-indigo-600 cursor-pointer" ${plan.active ? 'checked' : ''}>
     </div>
     <div class="form-field mt-2">
-      <label>Admin Notes (Optional)</label>
-      <input type="text" class="input-box" id="uf-notes" value="${escapeAttr(u.notes || plan.notes || '')}" placeholder="Internal note...">
+      <label>Notes</label>
+      <input type="text" class="input-box" id="uf-notes" value="${escapeAttr(u.notes || plan.notes || '')}" placeholder="Admin note...">
     </div>
     <div class="btn-group-row mt-3">
-      <button class="submit-full-btn" style="flex:1" id="uf-save-btn">${isEdit ? '💾 Save & Sync User' : '➕ Create & Sync User'}</button>
+      <button class="submit-full-btn" style="flex:1" id="uf-save-btn">${isEdit ? '💾 Save & Sync' : '➕ Add & Sync User'}</button>
       <button class="inline-cancel-btn" id="uf-cancel-btn">Cancel</button>
     </div>
   `;
   modal.classList.add('open');
+
+  document.getElementById('uf-plan-preset').onchange = (e) => {
+    const sel = e.target;
+    const opt = sel.options[sel.selectedIndex];
+    if (sel.value) {
+      document.getElementById('uf-plan-name').value = sel.value;
+      document.getElementById('uf-plan-days').value = opt?.dataset?.days || 30;
+      document.getElementById('uf-plan-active').checked = true;
+    }
+  };
 
   document.getElementById('uf-cancel-btn').onclick = closeItemModal;
   document.getElementById('uf-save-btn').onclick = async () => {
@@ -2065,6 +2094,7 @@ function openUserFormModal(existingMobile = null) {
     const status = document.getElementById('uf-status').value;
     const planName = document.getElementById('uf-plan-name').value.trim();
     const planDays = parseInt(document.getElementById('uf-plan-days').value, 10) || 30;
+    const utrVal = document.getElementById('uf-utr').value.trim();
     const planActive = document.getElementById('uf-plan-active').checked;
     const notes = document.getElementById('uf-notes').value.trim();
 
@@ -2090,7 +2120,7 @@ function openUserFormModal(existingMobile = null) {
     });
     if (!savedUser) return;
 
-    if (planActive || planName || notes || isEdit) {
+    if (planActive || planName || utrVal || notes || isEdit) {
       const expIso = planActive
         ? new Date(Date.now() + planDays * 86400000).toISOString()
         : (plan.planExpiry || '');
@@ -2099,6 +2129,7 @@ function openUserFormModal(existingMobile = null) {
         planName: planName || (plan.planName !== 'Free / None' ? plan.planName : 'Standard Pass'),
         planDays,
         planExpiry: expIso,
+        utr: utrVal || plan.utr || '',
         notes
       };
       setLocalUserPlan(rawMobile, planPatch);
@@ -2125,12 +2156,12 @@ function openUserFormModal(existingMobile = null) {
       isEdit ? `Edited user ${savedUser.name} (+91 ${rawMobile})` : `Added user ${savedUser.name} (+91 ${rawMobile})`,
       isEdit ? '#4f46e5' : '#16a34a'
     );
-    showToast(isEdit ? 'User updated & synced ✅' : 'User created & synced ✅');
+    showToast(isEdit ? 'User updated & synced ✅' : 'User added & synced ✅');
     await refreshAll();
   };
 }
 
-// Block / Unblock toggle helper
+// Block / Unblock user status toggle
 async function setUserBlockedStatus(mobile, shouldBlock) {
   const cleanMob = String(mobile || '').trim();
   if (!cleanMob) return;
@@ -2201,7 +2232,7 @@ function renderUsers(q = '') {
     const rawPass = String(u.password ?? '');
     const maskedPass = rawPass ? '•'.repeat(Math.min(rawPass.length, 10)) : '(empty)';
     const plan = getUserPlanSummary(mobKey);
-    const daysBadge = plan.active && plan.remainingDays !== null
+    const remBadge = plan.active && plan.remainingDays !== null
       ? (plan.remainingDays > 0 ? ` (${plan.remainingDays}d left)` : ' (Expired)')
       : '';
 
@@ -2228,8 +2259,8 @@ function renderUsers(q = '') {
 
         <div class="user-meta-grid">
           <div class="user-meta-cell">
-            <span>Plan & Validity</span>
-            <strong>${escapeAttr(plan.planName)}${escapeAttr(daysBadge)}</strong>
+            <span>Plan</span>
+            <strong>${escapeAttr(plan.planName)}${escapeAttr(remBadge)}</strong>
           </div>
           <div class="user-meta-cell">
             <span>Joined</span>
@@ -2238,7 +2269,7 @@ function renderUsers(q = '') {
         </div>
 
         <div class="btn-group-row">
-          <button class="act-btn btn-info-user" data-info-user="${escapeAttr(mobKey)}">ℹ️ Details</button>
+          <button class="act-btn btn-info-user" data-info-user="${escapeAttr(mobKey)}">ℹ️ Info</button>
           <button class="act-btn btn-edit-user" data-edit-user="${escapeAttr(mobKey)}">✏️ Edit</button>
           <button class="act-btn ${blocked ? 'btn-unblock-user' : 'btn-block-user'}" data-toggle-block="${escapeAttr(mobKey)}" data-is-blocked="${blocked ? '1' : '0'}">
             ${blocked ? '🔓 Unblock' : '🚫 Block'}
@@ -2383,7 +2414,7 @@ function openGiftModalEditor(index) {
   };
 }
 
-// Render Plans & Gift Codes with inline editor, modal editor, enable/disable toggle & delete
+// Render Subscription Plans & Gift Codes with inline & modal edit, toggle, add & delete
 function renderPlansGifts() {
   const plans = appConfig.plans || [];
   const gifts = appConfig.gifts || [];
@@ -2672,7 +2703,7 @@ document.getElementById('add-gf-btn').addEventListener('click', async () => {
   showToast('Gift added ✅');
 });
 
-// Support tickets rendering & reply
+// Support inbox rendering & replies
 function renderSupport() {
   const openTickets = allTickets.filter(t => (t.status || 'open') !== 'resolved').length;
   document.getElementById('nav-cnt-support').textContent = openTickets;
@@ -2717,7 +2748,7 @@ function renderSupport() {
   });
 }
 
-// Master refresh across localStorage and Firestore
+// Master sync across localStorage & Firestore
 async function refreshAll() {
   try {
     const c = localStorage.getItem(LOCAL_CONFIG_KEY);
@@ -2777,7 +2808,7 @@ document.getElementById('drawer-sync-btn').addEventListener('click', () => {
 
 refreshAll();
 
-// Live Firestore listeners
+// Live Firestore real-time listeners
 try {
   onSnapshot(collection(db, PAYMENT_DB), () => refreshAll());
   onSnapshot(collection(db, 'users'), () => refreshAll());
